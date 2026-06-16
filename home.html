@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="config.js"></script>
+    <title>IRCTC Login - Premium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="https://www.irctc.co.in/nget/assets/images/secondry-logo.png" type="image/x-icon">
+    <style>
+        body {
+            /* Vande Bharat Image as Background */
+            background: url('../backend/IRCTC_Train_Image_V2-DKZ8ezEW.webp') center/cover no-repeat fixed, #f7f9fb;
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Glassmorphism Container */
+        .login-container {
+            max-width: 440px;
+            width: 100%;
+            margin: 40px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            /* Semi-transparent white */
+            backdrop-filter: blur(12px);
+            /* Glass blur effect */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 40px 32px 32px 32px;
+            box-sizing: border-box;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1b2a4e;
+            margin-bottom: 24px;
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        /* Sleek underline for title */
+        .login-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #e21d25, #ff6a1a);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .login-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: #1b2a4e;
+        }
+
+        /* Modern Inputs with Focus Rings */
+        .login-form input[type="text"],
+        .login-form input[type="password"],
+        .captcha-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .login-form input[type="text"] {
+            margin-bottom: 18px;
+        }
+
+        .login-form input[type="password"] {
+            margin-bottom: 12px;
+        }
+
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus,
+        .captcha-input:focus {
+            border-color: #e21d25;
+            box-shadow: 0 0 0 4px rgba(226, 29, 37, 0.15);
+            outline: none;
+        }
+
+        .forgot-link {
+            color: #e21d25;
+            font-size: 0.9rem;
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+            text-align: right;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: #b71c1c;
+            text-decoration: underline;
+        }
+
+        /* Captcha Styling */
+        .captcha-container {
+            margin-bottom: 20px;
+        }
+
+        .captcha-box {
+            background: linear-gradient(135deg, #1b2a4e 0%, #2a3f73 100%);
+            color: #fff;
+            font-size: 1.8rem;
+            text-align: left;
+            padding: 12px 20px;
+            border-radius: 8px 8px 0 0;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+        }
+
+        .refresh-captcha {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .refresh-captcha:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(180deg);
+        }
+
+        .captcha-input {
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            background: #f8fafc;
+        }
+
+        .otp-checkbox {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .otp-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: #e21d25;
+            cursor: pointer;
+        }
+
+        .otp-checkbox label {
+            color: #1b2a4e;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* Gradient Submit Button */
+        .sign-in-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6a1a 0%, #e21d25 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 0;
+            margin-bottom: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(226, 29, 37, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .sign-in-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(226, 29, 37, 0.4);
+        }
+
+        /* Action Buttons */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-row button {
+            flex: 1;
+            background: #1b2a4e;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 0;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-row button:hover {
+            background: #111a30;
+            transform: translateY(-1px);
+        }
+
+        /* Information & IP Section */
+        .info-section {
+            margin: 24px 0 16px;
+            text-align: center;
+        }
+
+        #liveTime {
+            font-size: 1rem;
+            color: #1b2a4e;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .ip-section {
+            background: rgba(78, 45, 24, 0.85);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .ip-section span {
+            color: #ffb300;
+            font-weight: bold;
+        }
+
+        /* Footer Overlay Style */
+        .footer-overlay {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(31, 41, 55, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.85rem;
+        }
+
+        .footer-overlay a {
+            color: #ff6a1a;
+            text-decoration: none;
+        }
+
+        .footer-overlay a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .login-title {
+                font-size: 1.8rem;
+            }
+
+            .btn-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-title">LOGIN</div>
+
+        <form class="login-form" id="loginForm" autocomplete="off">
+            <label for="username">User Name</label>
+            <input type="text" id="username" name="username" placeholder="Enter your User ID" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            <a href="forgetAccountDetails.html" class="forgot-link">Forgot Account Details?</a>
+
+            <div class="captcha-container">
+                <div class="captcha-box">
+                    <span id="captchaText">H=@@Wf</span>
+                    <button type="button" class="refresh-captcha" id="refreshCaptcha"
+                        title="Refresh Captcha">&#x21bb;</button>
+                </div>
+                <input type="text" id="captchaInput" class="captcha-input" placeholder="Type Captcha Here" required>
+            </div>
+
+            <div class="otp-checkbox">
+                <input type="checkbox" id="otpLogin">
+                <label for="otpLogin">Login &amp; Booking With OTP</label>
+            </div>
+
+            <button type="submit" class="sign-in-btn">SIGN IN</button>
+            <div class="btn-row">
+                <button type="button" onclick="window.location.href='register.html'">REGISTER</button>
+                <button type="button" onclick="window.location.href='agentLogin.html'">AGENT LOGIN</button>
+            </div>
+        </form>
+
+        <div id="errorMsg"
+            style="color:#e21d25; font-weight:600; text-align:center; margin-top:12px; min-height: 20px;"></div>
+
+        <div class="info-section">
+            <div id="liveTime"></div>
+        </div>
+        <div class="ip-section">
+            <span>Caution:</span> Your IP address <span id="ipAddress">Detecting...</span> is being monitored for
+            security purpose.
+        </div>
+    </div>
+
+    <div class="footer-overlay">
+        © 2026 Indian Railway Catering and Tourism Corporation Ltd. | Developed by Manas Singh |
+        <a href="mailto:manassingh1509@gmail.com">Contact Support</a>
+    </div>
+
+    <script>
+        // Simple captcha generator
+        function generateCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+            let captcha = "";
+            for (let i = 0; i < 6; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return captcha;
+        }
+        function setCaptcha() {
+            document.getElementById('captchaText').textContent = generateCaptcha();
+        }
+        document.getElementById('refreshCaptcha').onclick = setCaptcha;
+        setCaptcha();
+
+        // Form Submit Handler
+        document.getElementById('loginForm').onsubmit = function (e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const captchaInput = document.getElementById('captchaInput').value.trim();
+            const captchaText = document.getElementById('captchaText').textContent.trim();
+            const errorMsg = document.getElementById('errorMsg');
+
+            errorMsg.textContent = "";
+
+            if (!username || !password) {
+                errorMsg.textContent = "Please enter both username and password.";
+                return;
+            }
+            if (captchaInput !== captchaText) {
+                errorMsg.textContent = "Captcha does not match!";
+                setCaptcha();
+                return;
+            }
+
+            fetch(`${API_BASE_URL}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        errorMsg.textContent = data.message || "Invalid credentials.";
+                        setCaptcha();
+                    }
+                })
+                .catch(() => {
+                    errorMsg.textContent = "Server error. Please try again.";
+                });
+        };
+
+        // Live Time Updater
+        function updateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('en-GB', { hour12: false });
+            document.getElementById('liveTime').textContent = `${dateStr} [${timeStr}]`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Get IP Address
+        fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('ipAddress').textContent = data.ip;
+            })
+            .catch(() => {
+                document.getElementById('ipAddress').textContent = 'Unavailable';
+            });
+    </script>
+</body>
+
+</html>
